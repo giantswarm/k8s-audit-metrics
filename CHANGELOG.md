@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-30
+
 ### Changed
 
 - Narrow the network policy: deny all egress, and allow metrics scraping only from the monitoring agent.
@@ -272,7 +274,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release.
 
 
-[Unreleased]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.15...HEAD
+[Unreleased]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.15...v0.11.0
 [0.10.15]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.14...v0.10.15
 [0.10.14]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.13...v0.10.14
 [0.10.13]: https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.12...v0.10.13
