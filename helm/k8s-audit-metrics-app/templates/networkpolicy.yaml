@@ -5,13 +5,28 @@ metadata:
   namespace: {{ tpl .Values.resource.default.namespace  . }}
   labels:
     {{- include "k8s-audit-metrics.labels" . | nindent 4 }}
-specs:
-  - description: "Allow access to the k8s Audit Metrics Prometheus Metrics endpoint"
-    endpointSelector:
-      matchLabels:
-        {{- include "k8s-audit-metrics.selectorLabels" . | nindent 8 }}
-    ingress:
-      - toPorts:
+spec:
+  endpointSelector:
+    matchLabels:
+      {{- include "k8s-audit-metrics.selectorLabels" . | nindent 6 }}
+  egress:
+  {{- with .Values.ciliumNetworkPolicy.egress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Reads the audit log from the node and makes no connections.
+    - {}
+  {{- end }}
+  ingress:
+  {{- with .Values.ciliumNetworkPolicy.ingress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            app.kubernetes.io/name: alloy
+            app.kubernetes.io/instance: alloy-metrics
+      toPorts:
         - ports:
-          - port: "8000"
-            protocol: "TCP"
+            - port: "8000"
+              protocol: TCP
+  {{- end }}

@@ -38,3 +38,9 @@ verticalPodAutoscaler:
 
 # priorityClassName used by the pod.
 priorityClassName: "giantswarm-critical"
+
+ciliumNetworkPolicy:
+  # Replaces the default egress rules when set.
+  egress: []
+  # Replaces the default ingress rules when set.
+  ingress: []
