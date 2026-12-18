@@ -18,6 +18,6 @@ spec:
     kind: DaemonSet
     name:  {{ tpl .Values.resource.default.name  . }}
   updatePolicy:
-    updateMode: Auto
+    updateMode: Recreate
 {{ end }}
 {{ end }}
