@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Replace the deprecated VPA `updateMode: Auto` with its alias `Recreate`.
+- Replace the deprecated VPA `updateMode: Auto` with `InPlaceOrRecreate`, which resizes the pod in place when it can and recreates it otherwise.
 
 ## [0.10.15] - 2026-11-26
 
