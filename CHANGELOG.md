@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Narrow the network policy: deny all egress, and allow metrics scraping only from the monitoring agent.
 - Add values to override the network policy rules.
 
+### Fixed
+
+- Replace the deprecated VPA `updateMode: Auto` with `InPlaceOrRecreate`, which resizes the pod in place when it can and recreates it otherwise.
+
 ## [0.10.15] - 2026-11-26
 
 ### Added
